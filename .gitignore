@@ -1,0 +1,20 @@
+# Local AI agent workflow, rules, and skills (kept local-only)
+AGENTS.md
+GEMINI.md
+CLAUDE.md
+.agent/
+.agents/
+.claude/
+_agent/
+_agents/
+
+# Node build & dependencies
+node_modules/
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

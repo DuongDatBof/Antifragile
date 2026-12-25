@@ -1,0 +1,48 @@
+{
+  "$schema": "https://www.designtokens.org/tr/2025.10/format/",
+  "$extensions": {
+    "antifragile.projectExtension": {
+      "exampleProject": "media-recorder",
+      "extends": "../tokens.json",
+      "note": "Reference template showing how a project overrides brand/* and adds domain-specific extended roles without modifying Core tokens.json."
+    }
+  },
+  "global": {
+    "color": {
+      "$type": "color",
+      "coral-10": { "$value": "#3E080B", "$description": "Light on-recording-container primitive." },
+      "coral-20": { "$value": "#611015", "$description": "Dark on-recording / Dark recording-container primitive." },
+      "coral-30": { "$value": "#8F1820", "$description": "Light recording-pressed primitive." },
+      "coral-35": { "$value": "#A61C25", "$description": "Light recording-hovered primitive." },
+      "coral-40": { "$value": "#BA202A", "$description": "Light recording primitive." },
+      "coral-70": { "$value": "#EE8A8E", "$description": "Dark recording-pressed primitive." },
+      "coral-75": { "$value": "#F49EA1", "$description": "Dark recording-hovered primitive." },
+      "coral-80": { "$value": "#F9B2B5", "$description": "Dark recording primitive." },
+      "coral-90": { "$value": "#FCDADE", "$description": "Light recording-container / Dark on-recording-container primitive." }
+    }
+  },
+  "theme": {
+    "light": {
+      "color": {
+        "$type": "color",
+        "extended-recording": { "$value": "{global.color.coral-40}", "$description": "Active recording indicator fill and icon." },
+        "extended-recording-hovered": { "$value": "{global.color.coral-35}", "$description": "Solid hovered fill for active recording control." },
+        "extended-recording-pressed": { "$value": "{global.color.coral-30}", "$description": "Solid pressed fill for active recording control." },
+        "extended-on-recording": { "$value": "{global.color.neutral-100}", "$description": "Text and icons on extended-recording." },
+        "extended-recording-container": { "$value": "{global.color.coral-90}", "$description": "Tonal container for active recording banner." },
+        "extended-on-recording-container": { "$value": "{global.color.coral-10}", "$description": "Text and icons on extended-recording-container." }
+      }
+    },
+    "dark": {
+      "color": {
+        "$type": "color",
+        "extended-recording": { "$value": "{global.color.coral-80}", "$description": "Active recording indicator fill and icon on dark." },
+        "extended-recording-hovered": { "$value": "{global.color.coral-75}", "$description": "Solid hovered fill for active recording control on dark." },
+        "extended-recording-pressed": { "$value": "{global.color.coral-70}", "$description": "Solid pressed fill for active recording control on dark." },
+        "extended-on-recording": { "$value": "{global.color.coral-20}", "$description": "Text and icons on dark extended-recording." },
+        "extended-recording-container": { "$value": "{global.color.coral-20}", "$description": "Tonal container for active recording banner on dark." },
+        "extended-on-recording-container": { "$value": "{global.color.coral-90}", "$description": "Text and icons on dark extended-recording-container." }
+      }
+    }
+  }
+}

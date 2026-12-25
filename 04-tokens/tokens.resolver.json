@@ -1,0 +1,68 @@
+{
+  "version": "2025.10",
+  "name": "antifragile-token-resolver",
+  "description": "W3C DTCG 2025.10 Resolver manifest for Antifragile Design System (mode x platform).",
+  "sets": {
+    "global": {
+      "sources": [
+        { "$ref": "./tokens.json#/global" }
+      ]
+    },
+    "theme-light": {
+      "sources": [
+        { "$ref": "./tokens.json#/theme/light" },
+        { "$ref": "./tokens.json#/theme/state-layer" }
+      ]
+    },
+    "theme-dark": {
+      "sources": [
+        { "$ref": "./tokens.json#/theme/dark" },
+        { "$ref": "./tokens.json#/theme/state-layer" }
+      ]
+    },
+    "shared-foundations": {
+      "sources": [
+        { "$ref": "./tokens.json#/spacing" },
+        { "$ref": "./tokens.json#/corner" },
+        { "$ref": "./tokens.json#/layout" },
+        { "$ref": "./tokens.json#/stroke" },
+        { "$ref": "./tokens.json#/elevation" },
+        { "$ref": "./tokens.json#/motion" }
+      ]
+    },
+    "platform-android": {
+      "sources": [
+        { "$ref": "./tokens.json#/theme/android/typography" }
+      ],
+      "description": "Android Compose semantic typography aliasing global.typography.* (sp, Roboto + Noto Sans KR)."
+    },
+    "platform-ios": {
+      "sources": [
+        { "$ref": "./tokens.json#/theme/ios/typography" }
+      ],
+      "description": "iOS SwiftUI semantic typography aliasing global.typography.* (pt, SF Pro + Apple SD Gothic Neo)."
+    }
+  },
+  "modifiers": {
+    "mode": {
+      "default": "light",
+      "contexts": {
+        "light": [{ "$ref": "#/sets/theme-light" }],
+        "dark": [{ "$ref": "#/sets/theme-dark" }]
+      }
+    },
+    "platform": {
+      "default": "android",
+      "contexts": {
+        "android": [{ "$ref": "#/sets/platform-android" }],
+        "ios": [{ "$ref": "#/sets/platform-ios" }]
+      }
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/global" },
+    { "$ref": "#/sets/shared-foundations" },
+    { "$ref": "#/modifiers/mode" },
+    { "$ref": "#/modifiers/platform" }
+  ]
+}

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C-01 Loading Spinner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: two columns — live device preview (left) and the spec / specimen bench (right); stacks on phones. Single dark look, matching the dark-only app. */
+:root {
+  --page: #08090c;
+  --panel: #12151a;
+  --line: #262b33;
+  --ink: #eef3f9;
+  --ink-2: #a7b0bb;
+  --ink-3: #6b7380;
+  --brand: #e2231a;
+  --focus: #e0efff;
+  /* app tokens used inside the device */
+  --surface: #0c0e12;
+  --surface-container: #20252d;
+  --surface-container-low: #161a20;
+  --success: #3ccf7a;
+  --scrim: rgba(0, 0, 0, .75);
+  --f-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-app: system-ui, -apple-system, "Roboto", "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body {
+  background: var(--page); color: var(--ink); font-family: var(--f-ui); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 48px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; }
+header h1 { font-size: 28px; font-weight: 600; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+header p { margin: 6px 0 0; color: var(--ink-2); max-width: 66ch; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* controls */
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.seg button, .tool button {
+  font: 500 13px/1 var(--f-ui); color: var(--ink-2); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 999px; padding: 9px 12px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { color: var(--ink); border-color: var(--brand); background: #1c1012; }
+.seg button:focus-visible, .tool button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tool { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.readout { font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; margin-left: auto; }
+.note { font-size: 13px; color: var(--ink-3); margin: 10px 0 0; }
+
+/* device */
+.device-shell { width: 100%; max-width: 420px; }
+.device-box { position: relative; width: 100%; aspect-ratio: 402 / 874; }
+.screen {
+  position: absolute; left: 0; top: 0; width: 402px; height: 874px; transform-origin: 0 0;
+  background: var(--surface); border-radius: 44px; overflow: hidden; font-family: var(--f-app); color: var(--ink);
+  box-shadow: 0 0 0 10px #1a1d22, 0 0 0 11px #2c313a;
+}
+.status { height: 62px; display: flex; align-items: center; justify-content: space-between; padding: 14px 34px 0 46px; font-weight: 600; font-size: 16px; }
+.island { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 124px; height: 36px; background: #000; border-radius: 20px; }
+.bars { display: flex; gap: 6px; align-items: center; }
+.bars i { display: block; width: 26px; height: 12px; border-radius: 4px; border: 1.5px solid var(--ink); }
+.bars b { display: block; width: 18px; height: 11px; border-radius: 2px; background: linear-gradient(90deg, var(--ink) 0 25%, transparent 25% 35%, var(--ink) 35% 60%, transparent 60% 70%, var(--ink) 70%); }
+.topbar { height: 56px; display: flex; align-items: center; padding: 0 16px; gap: 8px; position: relative; }
+.topbar .title { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.topbar .title span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar.center .title { position: absolute; left: 50%; transform: translateX(-50%); font-size: 16px; }
+.icon-btn { width: 48px; height: 48px; border-radius: 50%; background: var(--surface-container-low); border: 1px solid #262b33; display: grid; place-items: center; color: var(--ink); }
+.icon-btn svg { width: 20px; height: 20px; }
+.push-right { margin-left: auto; }
+.content { padding: 8px 16px 16px; display: grid; gap: 12px; }
+.label-sm { font-size: 14px; color: var(--ink-2); padding: 6px 12px 0; }
+.row { background: var(--surface-container); border-radius: 14px; height: 72px; display: flex; align-items: center; gap: 14px; padding: 0 16px; }
+.cam { width: 52px; height: 22px; border-radius: 6px; background: linear-gradient(180deg, #4a4f57, #24272c); position: relative; }
+.cam::after { content: ""; position: absolute; left: 10px; bottom: -8px; width: 22px; height: 9px; background: #2a2e34; border-radius: 2px; }
+.row .name { font-size: 15px; font-weight: 600; }
+.row .sub { font-size: 12.5px; color: var(--ink-2); }
+.row .sub.ok { color: var(--success); }
+.card { background: #191d23; border-radius: 18px; padding: 8px; display: grid; gap: 6px; }
+.card .row { height: 64px; }
+.chev { margin-left: auto; color: var(--ink-2); font-size: 20px; }
+.btn-text { height: 48px; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.scrim { position: absolute; inset: 0; background: var(--scrim); display: grid; place-items: center; }
+.scrim .loader-label { position: absolute; left: 0; right: 0; top: calc(50% + 24px + 10px); text-align: center; font-size: 14px; color: var(--ink); }
+.above { position: absolute; top: 66px; right: 16px; }
+
+/* spinner */
+.spin { display: inline-block; flex: none; transform: rotate(var(--a, 0deg)); will-change: transform; }
+.spin svg { display: block; width: 100%; height: 100%; }
+.s20 { width: 20px; height: 20px; } .s24 { width: 24px; height: 24px; } .s48 { width: 48px; height: 48px; }
+
+/* bench */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; }
+.panel h2 { font-size: 16px; font-weight: 600; margin: 0; }
+.sizes { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; padding: 18px 8px 4px; }
+.size { display: grid; justify-items: center; gap: 10px; }
+.square { outline: 1px dashed #5b636e; outline-offset: 0; display: grid; place-items: center; }
+.size b { font-size: 13px; font-weight: 600; }
+.size small { font-size: 12px; color: var(--ink-3); margin-top: -8px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--ink-3); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+td.mono, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.table-wrap { overflow-x: auto; }
+.curve { width: 100%; max-width: 360px; height: auto; }
+ul.rules { margin: 0; padding-left: 18px; color: var(--ink-2); display: grid; gap: 6px; }
+ul.rules strong { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spinner" viewBox="0 0 24 24">
+    <path d="M11.1212 3.29257C11.5117 2.90211 12.1447 2.90223 12.5353 3.29257L15.3644 6.1207C15.7548 6.51111 15.7546 7.14422 15.3644 7.53476L12.5353 10.3639C12.34 10.5589 12.0841 10.6559 11.8283 10.6559C11.796 10.6558 11.7638 10.6525 11.7316 10.651C11.5089 10.6295 11.2918 10.5344 11.1212 10.3639L8.2931 7.53476C7.90279 7.14426 7.90274 6.51117 8.2931 6.1207L11.1212 3.29257ZM10.4142 1.58554C11.1952 0.804494 12.4622 0.804494 13.2433 1.58554L16.0714 4.41367C16.5905 4.93277 16.7619 5.66582 16.5909 6.32871C16.5049 5.99371 16.3337 5.67596 16.0714 5.41367L13.2423 2.58554C12.4613 1.80468 11.1952 1.80455 10.4142 2.58554L7.58607 5.41367L7.44837 5.56601C7.26235 5.79421 7.13572 6.05426 7.06556 6.32578C6.89595 5.66368 7.06775 4.93198 7.58607 4.41367L10.4142 1.58554Z" fill="#E2231A"/>
+    <path d="M17.3282 7.06433C17.991 6.89347 18.7241 7.06674 19.2432 7.58581L22.0713 10.4139C22.8524 11.195 22.8524 12.461 22.0713 13.2421L19.2432 16.0712C18.7243 16.59 17.9918 16.7613 17.3291 16.5907C17.6638 16.5046 17.9811 16.3331 18.2432 16.0712L21.0713 13.2421C21.8522 12.461 21.8523 11.1949 21.0713 10.4139L18.2432 7.58581L18.0909 7.44811C17.8618 7.26136 17.6008 7.13431 17.3282 7.06433ZM16.1221 8.29284C16.5126 7.90249 17.1457 7.90243 17.5362 8.29284L20.3643 11.121C20.7548 11.5114 20.7547 12.1445 20.3643 12.535L17.5362 15.3641C17.1457 15.7542 16.5126 15.7542 16.1221 15.3641L13.293 12.535C12.903 12.1446 12.903 11.5114 13.293 11.121L16.1221 8.29284Z" fill="#E2231A"/>
+    <path d="M16.5917 17.3281C16.7622 17.9907 16.5909 18.7233 16.0722 19.2422L13.2431 22.0703C12.462 22.8513 11.196 22.8513 10.4149 22.0703L7.58681 19.2422C7.06801 18.7234 6.89491 17.9907 7.06532 17.3281C7.15141 17.6631 7.32457 17.9799 7.58681 18.2422L10.4159 21.0703C11.197 21.8512 12.463 21.8513 13.244 21.0703L16.0722 18.2422L16.2099 18.0898C16.3962 17.8612 16.5217 17.6002 16.5917 17.3281ZM11.83 13C11.8619 13 11.8938 13.0024 11.9257 13.0039C12.1487 13.0253 12.3663 13.1213 12.537 13.292L15.3651 16.1211C15.7553 16.5115 15.7551 17.1446 15.3651 17.5352L12.537 20.3633C12.1465 20.7538 11.5135 20.7537 11.1229 20.3633L8.29384 17.5352C7.90346 17.1447 7.90367 16.5116 8.29384 16.1211L11.1229 13.292C11.3183 13.0971 11.5741 12.9999 11.83 13Z" fill="#E2231A"/>
+    <path d="M4.41436 7.58503C4.9332 7.06626 5.66584 6.89404 6.32842 7.06452C5.99367 7.1506 5.67651 7.32298 5.41436 7.58503L2.58623 10.4141C1.80534 11.1952 1.80524 12.4613 2.58623 13.2423L5.41436 16.0704L5.5667 16.2081C5.79546 16.3946 6.05618 16.5208 6.32842 16.5909C5.66576 16.7614 4.93323 16.5893 4.41436 16.0704L1.58623 13.2423C0.805213 12.4612 0.805267 11.1952 1.58623 10.4141L4.41436 7.58503ZM6.12139 8.29206C6.51182 7.90193 7.145 7.90197 7.53545 8.29206L10.3646 11.1212C10.7546 11.5116 10.7547 12.1448 10.3646 12.5352L7.53545 15.3633C7.14494 15.7537 6.51187 15.7537 6.12139 15.3633L3.29326 12.5352C2.90279 12.1448 2.90289 11.5117 3.29326 11.1212L6.12139 8.29206Z" fill="#E2231A"/>
+  </symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">GUI · Components · C-01</div>
+    <h1>Loading spinner — live preview</h1>
+    <p>One custom spinner, three sizes, three placements. It swings half a turn counter-clockwise in 1 s, then back in 1 s, with ease in-out, and loops while the wait lasts. Same design on Android and iOS.</p>
+  </header>
+
+  <div class="grid">
+    <section aria-label="Placement preview">
+      <div class="seg" role="group" aria-label="Placement">
+        <button type="button" id="p-top" data-view="top" aria-pressed="true">Top bar</button>
+        <button type="button" id="p-btn" data-view="btn" aria-pressed="false">Inside a button</button>
+        <button type="button" id="p-block" data-view="block" aria-pressed="false">Blocking · label</button>
+        <button type="button" id="p-block2" data-view="block2" aria-pressed="false">Blocking · no label</button>
+      </div>
+      <div class="device-shell">
+        <div class="device-box" id="box"><div class="screen" id="screen"></div></div>
+      </div>
+      <p class="note" id="viewNote"></p>
+    </section>
+
+    <section style="display:grid; gap:16px; min-width:0">
+      <div class="panel">
+        <div class="tool">
+          <button type="button" id="play" aria-pressed="true">Pause</button>
+          <button type="button" id="slow" aria-pressed="false">Slow ×4</button>
+          <span class="readout" id="readout">t 0.00 s · 0°</span>
+        </div>
+        <p class="note" id="rmNote" hidden>Paused because your system asks for reduced motion. Press Play to preview.</p>
+        <div class="sizes">
+          <div class="size"><div class="square s20"><span class="spin s20"><svg><use href="#spinner"/></svg></span></div><b>20</b><small>Inside a button</small></div>
+          <div class="size"><div class="square s24"><span class="spin s24"><svg><use href="#spinner"/></svg></span></div><b>24</b><small>Top bar</small></div>
+          <div class="size"><div class="square s48"><span class="spin s48"><svg><use href="#spinner"/></svg></span></div><b>48</b><small>Blocking loader</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Motion</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Time</th><th>Rotation</th><th>Easing into this key</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">0.0 s</td><td class="mono">0°</td><td>—</td></tr>
+              <tr><td class="mono">1.0 s</td><td class="mono">180° counter-clockwise</td><td class="mono">cubic-bezier(0.5, 0, 0.5, 1)</td></tr>
+              <tr><td class="mono">2.0 s</td><td class="mono">0° (back, clockwise)</td><td class="mono">cubic-bezier(0.5, 0, 0.5, 1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <svg class="curve" viewBox="0 0 360 120" role="img" aria-label="Rotation over one 2 second loop: rises to 180 degrees at 1 second, returns to 0 at 2 seconds">
+          <line x1="20" y1="100" x2="340" y2="100" stroke="#262b33"/>
+          <line x1="180" y1="10" x2="180" y2="100" stroke="#262b33" stroke-dasharray="3 3"/>
+          <path id="curvePath" fill="none" stroke="#e2231a" stroke-width="2"/>
+          <circle id="dot" r="4" fill="#eef3f9"/>
+          <text x="20" y="116" fill="#6b7380" font-size="10" font-family="IBM Plex Mono, monospace">0 s</text>
+          <text x="172" y="116" fill="#6b7380" font-size="10" font-family="IBM Plex Mono, monospace">1 s</text>
+          <text x="322" y="116" fill="#6b7380" font-size="10" font-family="IBM Plex Mono, monospace">2 s</text>
+          <text x="24" y="16" fill="#6b7380" font-size="10" font-family="IBM Plex Mono, monospace">180°</text>
+        </svg>
+      </div>
+
+      <div class="panel">
+        <h2>Placement rules</h2>
+        <ul class="rules">
+          <li><strong>Component</strong> — use the size variant (20 · 24 · 48), never scale. It turns inside a fixed square, so nothing around it moves.</li>
+          <li><strong>Top bar</strong> — 24, right after the title, gap 8. Shows while the process runs.</li>
+          <li><strong>Inside a button</strong> — 20 in place of the leading icon, gap 4. The button cannot be tapped and keeps the enabled look.</li>
+          <li><strong>Blocking loader</strong> — scrim over the whole screen; 48 at the exact screen center. A label sits 10 below and never moves the spinner.</li>
+          <li><strong>Show / hide, Reduce Motion, Remove animations</strong> — platform default.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  // cubic-bezier(0.5, 0, 0.5, 1) solver
+  function bez(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t, dx = t => (3 * ax * t + 2 * bx) * t + cx;
+    return x => { let t = x; for (let i = 0; i < 8; i++) { const e = sx(t) - x, d = dx(t); if (Math.abs(e) < 1e-6 || !d) break; t -= e / d; } t = Math.min(1, Math.max(0, t)); return sy(t); };
+  }
+  const ease = bez(0.5, 0, 0.5, 1);
+  const angleAt = s => { const p = s % 2; return p < 1 ? 180 * ease(p) : 180 * (1 - ease(p - 1)); };
+
+  // curve
+  let d = ''; for (let i = 0; i <= 120; i++) { const s = i / 60; const x = 20 + s * 160, y = 100 - angleAt(Math.min(s, 1.9999)) / 180 * 85; d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+  document.getElementById('curvePath').setAttribute('d', d);
+  const dot = document.getElementById('dot');
+
+  const SPIN = s => `<span class="spin s${s}"><svg><use href="#spinner"/></svg></span>`;
+  const status = `<div class="island"></div><div class="status"><span>9:41</span><span class="bars"><b></b><i></i></span></div>`;
+  const rows = [['Cam 1','Connected','ok'],['Cam 2','Found',''],['Cam 3','Not found',''],['Cam 4','Not found',''],['Sensor 1','Not found','']];
+  const scanList = `<div class="content"><div class="label-sm">My devices</div>${rows.map(r => `<div class="row"><span class="cam"></span><div><div class="name">${r[0]}</div><div class="sub ${r[2]}">${r[1]}</div></div></div>`).join('')}</div>`;
+  const listTop = `<div class="topbar center"><span class="icon-btn"><svg><use href="#back"/></svg></span><div class="title"><span>Camera (2/6)</span></div></div>`;
+  const conCards = n => `<div class="content">${Array.from({ length: n }, (_, i) => `<div class="card"><div class="row"><span class="cam"></span><div><div class="name">Cam ${i + 1}</div><div class="sub">Connection is required</div></div><span class="chev">›</span></div><div class="btn-text">${SPIN(20)}<span>Connecting…</span></div></div>`).join('')}</div>`;
+  const views = {
+    top: { html: status + `<div class="topbar"><div class="title"><span>Scanning devices</span>${SPIN(24)}</div><span class="icon-btn push-right"><svg><use href="#x"/></svg></span></div>` + scanList,
+           note: 'Top bar · size 24 after the title. Screens: H-02-CN-01 · CN-02 · CN-06 · CN-08 · CN-10.' },
+    btn: { html: status + listTop + conCards(4), note: 'Inside a button · size 20 replaces the leading icon. Screen: H-09-DL-04.' },
+    block: { html: status + `<div class="topbar"><div class="title"><span>Scanning devices</span>${SPIN(24)}</div><span class="icon-btn push-right" style="visibility:hidden"></span></div>` + scanList +
+             `<div class="scrim">${SPIN(48)}<div class="loader-label">Connecting…</div></div><span class="icon-btn above"><svg><use href="#x"/></svg></span>`,
+             note: 'Blocking loader with label · spinner at the exact screen center, label 10 below. Example shows CN-06 with Close above the scrim. Screens: CN-06 · CN-10 · WJ-02 · SW-02 · DL-03.' },
+    block2: { html: status + listTop + conCards(4).replace(/<div class="btn-text">[\s\S]*?<\/div><\/div>/g, '<div class="btn-text"><span style="color:#a7b0bb">Update new firmware</span></div></div>') + `<div class="scrim">${SPIN(48)}</div>`,
+              note: 'Blocking loader without label · same layout. Screens: H-03-FW-08 · M-03-RM-01 · M-03-LC-01.' }
+  };
+  const screen = document.getElementById('screen'), noteEl = document.getElementById('viewNote');
+  function show(v) {
+    screen.innerHTML = views[v].html; noteEl.textContent = views[v].note;
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+    try { localStorage.setItem('c01-view', v); } catch (e) {}
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+  let start = 'top'; try { const s = localStorage.getItem('c01-view'); if (s && views[s]) start = s; } catch (e) {}
+  show(start);
+
+  // fit device
+  const box = document.getElementById('box');
+  const fit = () => { screen.style.transform = `scale(${box.clientWidth / 402})`; };
+  new ResizeObserver(fit).observe(box); fit();
+
+  // clock
+  const playBtn = document.getElementById('play'), slowBtn = document.getElementById('slow'), readout = document.getElementById('readout');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing = !reduce, slow = false, t = 0, last = null;
+  if (reduce) document.getElementById('rmNote').hidden = false;
+  const sync = () => { playBtn.textContent = playing ? 'Pause' : 'Play'; playBtn.setAttribute('aria-pressed', String(playing)); slowBtn.setAttribute('aria-pressed', String(slow)); };
+  playBtn.addEventListener('click', () => { playing = !playing; last = null; sync(); });
+  slowBtn.addEventListener('click', () => { slow = !slow; sync(); });
+  sync();
+  function frame(now) {
+    if (playing) { if (last != null) t += (now - last) / 1000 / (slow ? 4 : 1); last = now; } else last = null;
+    const p = t % 2, a = angleAt(t);
+    document.documentElement.style.setProperty('--a', (-a).toFixed(2) + 'deg'); // CSS negative = counter-clockwise
+    readout.textContent = `t ${p.toFixed(2)} s · ${a.toFixed(0)}°`;
+    dot.setAttribute('cx', (20 + p * 160).toFixed(1)); dot.setAttribute('cy', (100 - a / 180 * 85).toFixed(1));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
