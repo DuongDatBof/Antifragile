@@ -6,7 +6,7 @@ import { RouteId } from '../components/SearchModal';
 import { TokenFormulaDiagram, TwoTierFlowDiagram } from '../components/TokenFormulaDiagram';
 
 export function TokensPage({ onNavigate }: { onNavigate?: (route: RouteId) => void }) {
-  const [usageTab, setUsageTab] = useState<'android' | 'ios' | 'figma'>('android');
+  const [usageTab, setUsageTab] = useState<'android' | 'ios' | 'web' | 'figma'>('android');
 
   return (
     <div>
@@ -14,7 +14,7 @@ export function TokensPage({ onNavigate }: { onNavigate?: (route: RouteId) => vo
       <h1 className="af-h1">Token Philosophy, Naming &amp; Usage</h1>
       <p className="af-lead">
         A two-tier aliasing model separates raw palette primitives (Tier 1) from functional UI roles (Tier 2) across Light, Dark,
-        Android, and iOS.
+        Android, iOS, and the web.
       </p>
 
       <h2 id="md3-vs-hig" className="af-h2">Why Material Design 3 Naming Over Apple HIG</h2>
@@ -123,6 +123,9 @@ export function TokensPage({ onNavigate }: { onNavigate?: (route: RouteId) => vo
           <button type="button" className={`af-seg-btn ${usageTab === 'ios' ? 'active' : ''}`} onClick={() => setUsageTab('ios')}>
             iOS (SwiftUI)
           </button>
+          <button type="button" className={`af-seg-btn ${usageTab === 'web' ? 'active' : ''}`} onClick={() => setUsageTab('web')}>
+            Web (CSS)
+          </button>
           <button type="button" className={`af-seg-btn ${usageTab === 'figma' ? 'active' : ''}`} onClick={() => setUsageTab('figma')}>
             Figma Variables
           </button>
@@ -165,6 +168,18 @@ export function TokensPage({ onNavigate }: { onNavigate?: (route: RouteId) => vo
           />
         )}
 
+        {usageTab === 'web' && (
+          <CodeBlock
+            label="Web · af-tokens.css"
+            code={`.order-card {
+  background: var(--af-surface-container-low);
+  color: var(--af-on-surface);
+  padding: var(--af-space-16);
+  border-radius: var(--af-corner-medium);
+}`}
+          />
+        )}
+
         {usageTab === 'figma' && (
           <CodeBlock
             label="Figma Variables Workflow"
@@ -189,8 +204,8 @@ export function TokensPage({ onNavigate }: { onNavigate?: (route: RouteId) => vo
               Inspect live color swatches, token builders, elevation shadows, icons, motion curves, shapes, spacing, and typography scales.
             </span>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-            {(['foundations', 'foundation-elevation', 'foundation-icons', 'foundation-motion', 'foundation-shape', 'foundation-spacing', 'foundation-typography'] as RouteId[]).map((r) => (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            {(['foundations', 'foundation-typography', 'foundation-elevation', 'foundation-icons', 'foundation-motion', 'foundation-shape', 'foundation-spacing'] as RouteId[]).map((r) => (
               <button key={r} type="button" className="af-chip-btn" onClick={() => onNavigate(r)}>
                 {r === 'foundations' ? 'Color →' : `${r.replace('foundation-', '').replace(/^./, (c) => c.toUpperCase())} →`}
               </button>

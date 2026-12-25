@@ -47,7 +47,7 @@
 - **WCAG 2.5.7 Dragging Movements (AA):** swipe-to-dismiss / drag-to-resize need a single-pointer alternative (tap scrim, button, handle tap).
 - Focus moves into the sheet when it opens and returns to the trigger when it closes; content behind is inert for screen readers (modal); VoiceOver escape (two-finger Z) and Android Back close it.
 - Text scales; the sheet grows up to its max height, then scrolls.
-- Safe area (`claude/safe-area-research-2026-10-23.md` L8): sheet background to the screen edge; content / buttons end at bottom inset + 16; landscape sheet width limited between side insets.
+- Safe area ([safe-area-viewport-research-2026-12-25.md](../02-foundations/spacing-layout/safe-area-viewport-research-2026-12-25.md)): sheet background to the screen edge; content / buttons end at bottom inset + 16; landscape sheet width limited between side insets.
 
 ## 4. Audit findings (component / usage)
 | # | Finding | Where |

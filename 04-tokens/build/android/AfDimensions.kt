@@ -16,6 +16,8 @@ object AfSpacing {
     val space32: Dp = 32.dp
     val space40: Dp = 40.dp
     val space48: Dp = 48.dp
+    val space64: Dp = 64.dp
+    val space80: Dp = 80.dp
 }
 
 object AfCorners {
@@ -33,9 +35,14 @@ object AfLayout {
     val targetOutdoor: Dp = 56.dp
     val marginCompact: Dp = 16.dp
     val marginExpanded: Dp = 24.dp
+    val gutterCompact: Dp = 8.dp
+    val gutterExpanded: Dp = 16.dp
     val breakpointCompact: Dp = 0.dp
     val breakpointMedium: Dp = 600.dp
     val breakpointExpanded: Dp = 840.dp
+    val breakpointLarge: Dp = 1200.dp
+    val breakpointXlarge: Dp = 1600.dp
+    val contentMaxProse: Dp = 840.dp
 }
 
 object AfStrokes {

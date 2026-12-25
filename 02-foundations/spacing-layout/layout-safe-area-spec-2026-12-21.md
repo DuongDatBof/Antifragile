@@ -1,42 +1,56 @@
-# Spacing, Layout & Safe Area Specification — Antifragile Design System
+# Spacing, Layout, Grid & Safe Area Specification — Antifragile Design System
 
 > **Namespace:** `antifragile` · **Code Prefix:** `Af`  
-> **Token Source:** [`04-tokens/tokens.json`](../../04-tokens/tokens.json) · **Platform Reference:** [`m3-vs-hig-mapping.md`](../../01-platform-standards/m3-vs-hig-mapping.md)
+> **Target Platforms:** **Android (Jetpack Compose)** · **iOS (SwiftUI)** · **Responsive Web (CSS)**  
+> **Token Source:** [`04-tokens/tokens.json`](../../04-tokens/tokens.json) · **Platform Reference:** [`m3-vs-hig-mapping.md`](../../01-platform-standards/m3-vs-hig-mapping.md)  
+> **Research Basis:** [layout-research-synthesis-2026-12-25.md](./layout-research-synthesis-2026-12-25.md)
 
 ---
 
-## 1. Spatial Scale (`4/8` Grid)
+## 1. Spatial Scale (`4/8` Soft Grid)
 
-All spacing tokens live on a `4dp`/`4pt` micro-grid (`space-0`, `2`, `4`, `8`, `12`, `16`, `20`, `24`, `32`, `40`, `48`):
-- **Default Screen Margin:** `margin-compact` (`16dp`/`16pt`) on phones; `margin-expanded` (`24dp` Android / `20pt`–`24pt` iOS) on tablets/foldables.
-- **Card & List Padding:** `space-16` horizontal, `space-12`–`space-16` vertical.
-- **Section Gaps:** `space-24` between major groups; `space-8`–`space-12` between related items.
-- **RTL Readiness:** Always use logical `start` / `end` (`PaddingValues(start = ...)` / `.padding(.leading, ...)`) instead of physical `left` / `right`.
+All spacing tokens live on a `4px`/`4dp`/`4pt` micro-grid (`space-0`, `2`, `4`, `8`, `12`, `16`, `20`, `24`, `32`, `40`, `48`, `64`, `80`). `space-2` is reserved strictly for optical nudges, focus-ring offsets, and hairline details.
 
----
-
-## 2. Breakpoints & Window Size Classes
-
-| Tier | Token | Width Threshold | Columns | Default Margin |
-| :--- | :--- | :--- | :---: | :---: |
-| **Compact** | `breakpoint-compact` | `< 600dp` (phones portrait) | `4` | `16` |
-| **Medium** | `breakpoint-medium` | `600–839dp` (foldables, small tablets) | `8` | `24` |
-| **Expanded** | `breakpoint-expanded` | `≥ 840dp` (large tablets, desktop) | `12` | `24` |
+- **Soft Grid First:** Apply relative spacing via Figma Auto Layout, Compose `Arrangement.spacedBy()`, SwiftUI `VStack`/`HStack(spacing:)`, and CSS `gap`.
+- **Internal ≤ External:** Keep gaps inside a group smaller than or equal to gaps separating adjacent groups.
+- **Logical Axes for RTL:** Always use `start` / `end` (Compose), `.leading` / `.trailing` (SwiftUI), and `padding-inline` / `margin-inline` (CSS).
 
 ---
 
-## 3. Touch Targets (ADR-004)
+## 2. Breakpoints, Grids & Reading Measure (5 Tiers)
 
-- **Unified Minimum (`target-min`):** **`48×48dp` (Android) / `48×48pt` (iOS)** for all interactive controls. Where visual icons are `20–24px`, expand the invisible hit area to `48×48` with `≥ 8px` separation between adjacent targets.
-- **Optional Outdoor Preset (`target-outdoor`):** **`56×56`** for primary actions in gloved, wet, or high-vibration contexts.
+| Tier | Token | Width Threshold | Columns | Margin | Gutter | Canonical Navigation |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| **Compact** | `breakpoint-compact` | `< 600` *(test `320`+)* | `4` | `16` | `8` | Single-pane; Bottom Nav / Tab Bar |
+| **Medium** | `breakpoint-medium` | `600–839` | `8` | `24` *(iOS `20`)* | `16` | 1–2 pane; Navigation Rail |
+| **Expanded** | `breakpoint-expanded` | `840–1199` | `12` | `24` | `16` | Dual-pane (List-Detail / Supporting) |
+| **Large** | `breakpoint-large` | `1200–1599` | `12` | `24`–`32` | `24` | Multi-pane + persistent Sidebar |
+| **Extra-Large** | `breakpoint-xlarge` | `≥ 1600` | `12` | Centered | `24` | Capped canvas; prose max **`840px`** (`content-max-prose` / `~65ch`) |
 
 ---
 
-## 4. Safe Area & System Gesture Insets
+## 3. Touch Targets & Accessibility Floors
 
-- **Android (Edge-to-Edge Mandatory on API 35+):**
-  - Apply `Modifier.windowInsetsPadding(WindowInsets.systemBars)` or pass `windowInsets` to M3 `Scaffold`, `TopAppBar`, and `NavigationBar`.
-  - Protect horizontal edge-interactive controls (sliders, seekbars, carousels) from system back-swipe conflicts via **`Modifier.systemGestureExclusion()`** (`View.setSystemGestureExclusionRects`).
-- **iOS (Safe Area & Dynamic Island):**
-  - Respect top Status Bar / Dynamic Island and bottom Home Indicator via SwiftUI default safe-area avoidance and `.safeAreaInset(edge:)`.
-  - Never place interactive controls inside the bottom `34pt` Home Indicator zone or behind the Dynamic Island.
+- **Unified Minimum (`target-min`):** **`48×48dp` (Android) / `48×48pt` (iOS) / `48×48px` (Web touch)**. Expand hit areas around `20–24px` visual icons with `≥ 8px` separation between adjacent controls (**ADR-004**).
+- **Web Pointer Floor (WCAG 2.2 `2.5.8`):** Hard minimum `24×24 CSS px` or non-overlapping `24px` spacing circle for dense desktop chrome.
+- **Optional Outdoor Preset (`target-outdoor`):** **`56×56`** for primary actions in gloved, wet, or high-glare contexts.
+- **Reflow & Orientation (WCAG 2.2 `1.4.10` / `1.3.4`):** Zero 2D scrolling at **`320 CSS px`** width; support both portrait and landscape unless a single orientation is strictly essential.
+- **Focus Occlusion (WCAG 2.2 `2.4.11`):** On Web, set `scroll-padding-top` / `scroll-padding-bottom` on `html` matching sticky chrome height + `16px` buffer.
+
+---
+
+## 4. Generalized Safe-Area Shell Model (3 Platforms)
+
+```text
+Physical Viewport (100% × 100%)
+├── Layer 1: Full-Bleed Layer   (Background, media, preview, scrim, sheet backdrop)
+└── Layer 2: Safe-Area Shell    (Runtime inset-aware container + 16/20/24 margin)
+```
+
+Never hardcode inset sizes in production code. Center media to the full viewport, consume insets once at the shell boundary, and keep backgrounds full-bleed:
+
+| Platform | Mandatory Behavior | Core Runtime APIs | Key Edge Case |
+| :--- | :--- | :--- | :--- |
+| **Android (API 35+ / 36+)** | Edge-to-edge mandatory | `WindowInsets.safeDrawing`, `systemBars`, `displayCutout`, `ime`, `Scaffold` `innerPadding` | Protect edge drags (`Slider`, seekbar) with `Modifier.systemGestureExclusion()` (**max `200dp`/edge**). API 36 ignores orientation locks `≥ 600dp`. |
+| **iOS (16+ / 26)** | Safe area automatic | `.safeAreaInset(edge:)`, `.ignoresSafeArea()` (backgrounds only), `readableContentGuide` | iPhone landscape left/right insets are **symmetric** (`47pt` notch, `59–62pt` Dynamic Island). |
+| **Web / PWA** | Opt-in via `viewport-fit=cover` | `env(safe-area-inset-*)`, `100svh` / `100dvh` / `100lvh`, `@container` | Always pair `env()` with margin fallback (`max(16px, env(...))`). Replace raw `100vh` with `100svh`/`100dvh` on mobile shells. |

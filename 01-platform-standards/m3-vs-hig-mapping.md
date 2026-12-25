@@ -58,12 +58,12 @@ All components bind **only** semantic `Theme` tokens (`antifragile` namespace). 
 | `title-large` | `titleLarge` | `22sp` / `28` / Regular | `.title2` (`22pt` / `28`) or `.title3` (`20pt` / `25`) | `0 to -2pt` | Native OS scaling |
 | `title-medium` | `titleMedium` | `16sp` / `24` / Medium | `.headline` (`17pt` / `22` / Semibold) | `+1pt` | Native OS scaling |
 | `title-small` | `titleSmall` | `14sp` / `20` / Medium | `.subheadline` (`15pt` / `20` / Medium) | `+1pt` | Native OS scaling |
-| `body-large` | `bodyLarge` | `16sp` / `24` / Regular | `.body` (`17pt` / `22` / Regular) | `+1pt` | Native OS scaling |
-| `body-medium` | `bodyMedium` | `14sp` / `20` / Regular | `.subheadline` (`15pt` / `20` / Regular) | `+1pt` | Native OS scaling |
-| `body-small` | `bodySmall` | `12sp` / `16` / Regular | `.caption` (`caption1`: `12pt` / `16` / Regular) | `0` | Native OS scaling |
+| `body-large` | `bodyLarge` | `16sp` / `24` / Regular | `.body` (`17pt` / `25` / Regular) | `+1pt` | Native OS scaling (`1.5×` CJK/VI safe) |
+| `body-medium` | `bodyMedium` | `14sp` / `21` / Regular | `.subheadline` (`15pt` / `22` / Regular) | `+1pt` | Native OS scaling (`1.5×` CJK/VI safe) |
+| `body-small` | `bodySmall` | `12sp` / `18` / Regular | `.caption` (`caption1`: `12pt` / `18` / Regular) | `0` | Native OS scaling (`1.5×` CJK/VI safe) |
 | `label-large` | `labelLarge` | `14sp` / `20` / Medium | `.subheadline` (`15pt` / `20` / Semibold) | `+1pt` | Native OS scaling |
 | `label-medium` | `labelMedium` | `12sp` / `16` / Medium | `.caption` (`12pt` / `16` / Medium) | `0` | Native OS scaling |
-| `label-small` | `labelSmall` | `11sp` / `16` / Medium | `.caption2` (`11pt` / `13`–`16` / Medium) | `0` | Floor ≥ `11px` at `0.85×` |
+| `label-small` | `labelSmall` | `11sp` / `16` / Medium | `.caption2` (`11pt` / `16` / Medium) | `0` | Floor ≥ `11px` at `0.85×` |
 
 ### Cross-Platform Typography Rules
 - **Figma Modes:** Do **not** encode `Android` vs. `iOS` as Figma Typography modes; map platform differences through **Code Syntax** + DTCG `2025.10` Resolver so Figma modes stay `≤ 4/10` (scale/brand only).

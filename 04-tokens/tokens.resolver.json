@@ -41,6 +41,12 @@
         { "$ref": "./tokens.json#/theme/ios/typography" }
       ],
       "description": "iOS SwiftUI semantic typography aliasing global.typography.* (pt, SF Pro + Apple SD Gothic Neo)."
+    },
+    "platform-web": {
+      "sources": [
+        { "$ref": "./tokens.json#/theme/web/typography" }
+      ],
+      "description": "Web CSS semantic typography aliasing global.typography.* (rem baseline, OS-native system-ui + Hangul fallback)."
     }
   },
   "modifiers": {
@@ -55,7 +61,8 @@
       "default": "android",
       "contexts": {
         "android": [{ "$ref": "#/sets/platform-android" }],
-        "ios": [{ "$ref": "#/sets/platform-ios" }]
+        "ios": [{ "$ref": "#/sets/platform-ios" }],
+        "web": [{ "$ref": "#/sets/platform-web" }]
       }
     }
   },

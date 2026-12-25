@@ -348,7 +348,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
               <div style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--af-on-surface)', marginBottom: '8px' }}>
                 1. Pick Role (Required) · {roleTokens.length} valid
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {availableRoles.map((r) => (
                   <button
                     key={r}
@@ -366,7 +366,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
               <div className="af-micro-label" style={{ marginBottom: '8px' }}>
                 2. Context (Optional)
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {(['', 'inverse'] as const).map((ctx) => {
                   const enabled = validContexts.includes(ctx);
                   return (
@@ -388,7 +388,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
               <div className="af-micro-label" style={{ marginBottom: '8px' }}>
                 3. Foreground (Optional)
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {(['', 'on'] as const).map((ly) => {
                   const enabled = validLayers.includes(ly);
                   return (
@@ -410,7 +410,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
               <div className="af-micro-label" style={{ marginBottom: '8px' }}>
                 4. Layer / State
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {validModifiers.map((mod) => (
                   <button
                     key={mod || 'base'}
@@ -474,7 +474,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
                     style={{
                       background: pv.bg,
                       color: pv.fg,
-                      padding: '16px 14px',
+                      padding: '16px 16px',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
@@ -500,7 +500,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
                   <div
                     style={{
                       background: pv.footerBg,
-                      padding: '10px 14px',
+                      padding: '12px 16px',
                       fontSize: '11px',
                       display: 'flex',
                       justifyContent: 'space-between',
@@ -519,7 +519,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
 
             {/* Compact Figma & Dev Translation */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
-              <div style={{ padding: '10px 12px', borderRadius: '8px', background: 'var(--af-surface-container)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <div style={{ padding: '12px', borderRadius: '8px', background: 'var(--af-surface-container)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <div style={{ minWidth: 0 }}>
                   <div className="af-micro-label">
                     Figma Variable
@@ -532,7 +532,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
                   {copiedId === 'figma' ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <div style={{ padding: '10px 12px', borderRadius: '8px', background: 'var(--af-surface-container)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <div style={{ padding: '12px', borderRadius: '8px', background: 'var(--af-surface-container)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <div style={{ minWidth: 0 }}>
                   <div className="af-micro-label">
                     Compose &amp; SwiftUI
@@ -556,7 +556,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
               <div style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--af-on-surface)', marginBottom: '8px' }}>
                 1. Pick Family (Hue Pool)
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {GLOBAL_FAMILIES.map((fam) => (
                   <button
                     key={fam}
@@ -579,7 +579,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
               <div className="af-micro-label" style={{ marginBottom: '8px' }}>
                 2. Pick Perceptual Tone (HCT 0–100)
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 {globalTones.map((t) => (
                   <button
                     key={t.key}
@@ -605,8 +605,8 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
           </div>
 
           {activeGlobal && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                 <div
                   style={{
                     width: '56px',
@@ -627,8 +627,8 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
               {activeGlobal.desc && (
                 <div style={{ fontSize: '13px', color: 'var(--af-on-surface)' }}>{activeGlobal.desc}</div>
               )}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
-                <div style={{ padding: '10px 12px', borderRadius: '8px', background: 'var(--af-surface-container)' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
+                <div style={{ padding: '12px', borderRadius: '8px', background: 'var(--af-surface-container)' }}>
                   <div className="af-micro-label" style={{ marginBottom: '4px' }}>
                     Aliased in Light
                   </div>
@@ -636,7 +636,7 @@ export function ColorTokenBuilder({ mode }: { mode: ThemeMode }) {
                     {reverseAliases.light.length > 0 ? reverseAliases.light.join(', ') : 'None'}
                   </div>
                 </div>
-                <div style={{ padding: '10px 12px', borderRadius: '8px', background: 'var(--af-surface-container)' }}>
+                <div style={{ padding: '12px', borderRadius: '8px', background: 'var(--af-surface-container)' }}>
                   <div className="af-micro-label" style={{ marginBottom: '4px' }}>
                     Aliased in Dark
                   </div>

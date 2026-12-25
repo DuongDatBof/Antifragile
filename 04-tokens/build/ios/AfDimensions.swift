@@ -13,6 +13,8 @@ public enum AfSpacing {
     public static let space32: CGFloat = 32
     public static let space40: CGFloat = 40
     public static let space48: CGFloat = 48
+    public static let space64: CGFloat = 64
+    public static let space80: CGFloat = 80
 }
 
 public enum AfCorners {
@@ -30,9 +32,14 @@ public enum AfLayout {
     public static let targetOutdoor: CGFloat = 56
     public static let marginCompact: CGFloat = 16
     public static let marginExpanded: CGFloat = 24
+    public static let gutterCompact: CGFloat = 8
+    public static let gutterExpanded: CGFloat = 16
     public static let breakpointCompact: CGFloat = 0
     public static let breakpointMedium: CGFloat = 600
     public static let breakpointExpanded: CGFloat = 840
+    public static let breakpointLarge: CGFloat = 1200
+    public static let breakpointXlarge: CGFloat = 1600
+    public static let contentMaxProse: CGFloat = 840
 }
 
 public enum AfStrokes {

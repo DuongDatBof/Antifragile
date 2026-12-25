@@ -48,6 +48,12 @@
 - **Decision:** Classify **Dialog** as **`Adapted`** (`AlertDialog` / `AfDialog` on Android; `.alert` / `.confirmationDialog` / `AfDialog` on iOS) so apps can build custom dialogs using semantic tokens, focus trapping, and `scrim`. Reserve **`Native`** strictly for OS-owned alerts, system permissions, and share sheets.
 - **Consequences:** All governance docs, component specs, and `05-docs-ui/` parity/glossary tables stay aligned with `m3-vs-hig-mapping.md`.
 
+### ADR-008: Expand Selective Parity to Responsive Web (Tri-Platform Architecture)
+- **Status:** Accepted · **Date:** 2026-12-25
+- **Context:** Teams increasingly ship functional web apps alongside native Android and iOS. Extending **Antifragile Design System** to Web ensures one token source (`tokens.json`) drives Kotlin Compose, SwiftUI, and CSS/TypeScript with zero drift.
+- **Decision:** Promote **Responsive Web (HTML / CSS / React)** to a first-class target alongside Android and iOS, backed by `01-platform-standards/web-css/web-standards-and-a11y.md`, `platform-web` typography in `tokens.resolver.json`, and generated `04-tokens/build/web/af-tokens.{css,ts}`. Explicitly document the system's **trade-off**: its ~5% accent budget, strict 4/8px grid, native font default, and WCAG 2.2 AA gates serve **functional multi-platform products** best and limit **art-directed, heavily branded, or bespoke creative-motion experiences**.
+- **Consequences:** Full 3-platform codegen and QA checklist; creative/campaign projects can reuse token foundations for core UI while authoring custom storytelling layers separately.
+
 ---
 
 ## Antifragile Mistake & Lessons Learned Log

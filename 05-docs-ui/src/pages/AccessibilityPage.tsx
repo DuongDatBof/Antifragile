@@ -265,7 +265,7 @@ export function AccessibilityPage({ mode }: { mode: ThemeMode }) {
           </strong>
           <div
             style={{
-              padding: '12px 14px',
+              padding: '12px 16px',
               borderRadius: 'var(--af-corner-small, 8px)',
               background: 'var(--af-surface)',
               border: '2px solid var(--af-primary)',
@@ -286,13 +286,13 @@ export function AccessibilityPage({ mode }: { mode: ThemeMode }) {
           <strong className="af-card-title" style={{ marginBottom: '8px' }}>
             B. Assistive Focus Ring (2dp Offset Gap)
           </strong>
-          <div style={{ padding: '6px 0 14px' }}>
+          <div style={{ padding: '8px 0 16px' }}>
             <span
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                padding: '10px 20px',
+                padding: '12px 20px',
                 borderRadius: '9999px',
                 background: 'var(--af-primary)',
                 color: 'var(--af-on-primary)',
@@ -357,7 +357,7 @@ export function AccessibilityPage({ mode }: { mode: ThemeMode }) {
             key={stamp.step}
             style={{
               height: '68px',
-              padding: '10px 14px',
+              padding: '12px 16px',
               borderRadius: 'var(--af-corner-medium, 12px)',
               background: stamp.bg,
               color: stamp.fg,

@@ -40,12 +40,12 @@ const NAV_GROUPS: Array<{ label: string; items: Array<{ id: RouteId; label: stri
     label: 'Foundations',
     items: [
       { id: 'foundations', label: 'Color' },
+      { id: 'foundation-typography', label: 'Typography' },
       { id: 'foundation-elevation', label: 'Elevation' },
       { id: 'foundation-icons', label: 'Icons' },
       { id: 'foundation-motion', label: 'Motion' },
       { id: 'foundation-shape', label: 'Shape' },
       { id: 'foundation-spacing', label: 'Spacing' },
-      { id: 'foundation-typography', label: 'Typography' },
     ],
   },
   {
@@ -65,6 +65,7 @@ const TOC_MAP: Partial<Record<RouteId, Array<{ id: string; label: string }>>> = 
   overview: [
     { id: 'open-code', label: 'Designer–Dev Clarity' },
     { id: 'how-it-works', label: 'Token Pipeline' },
+    { id: 'trade-offs', label: 'Trade-offs & Limits' },
     { id: 'next-steps', label: 'Explore Docs' },
   ],
   language: [
@@ -104,12 +105,17 @@ const TOC_MAP: Partial<Record<RouteId, Array<{ id: string; label: string }>>> = 
     { id: 'shape-strokes', label: 'Stroke Width Tokens' },
   ],
   'foundation-spacing': [
+    { id: 'safe-area-shell', label: 'Safe-Area Shell' },
+    { id: 'spacing-guidance', label: 'When to Use & Do/Don\'t' },
     { id: 'spacing-scale', label: 'Spacing Scale' },
-    { id: 'layout-targets', label: 'Breakpoints & Targets' },
+    { id: 'layout-targets', label: 'Grid & Touch Targets' },
+    { id: 'spacing-a11y', label: 'A11y & Mapping' },
   ],
   'foundation-typography': [
+    { id: 'type-coupling', label: 'Type & Spacing Coupling' },
+    { id: 'type-guidance', label: 'When to Use & Do/Don\'t' },
     { id: 'type-scale', label: 'Cross-Platform Scale' },
-    { id: 'type-rules', label: 'Scaling Guardrails' },
+    { id: 'type-variants', label: 'Variants & A11y' },
   ],
   accessibility: [
     { id: 'a11y-standards', label: 'WCAG Thresholds' },

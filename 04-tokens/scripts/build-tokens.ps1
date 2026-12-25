@@ -13,8 +13,10 @@ $ErrorActionPreference = "Stop"
 $tokens = Get-Content $TokensPath -Raw -Encoding UTF8 | ConvertFrom-Json
 $androidDir = Join-Path $OutRoot "android"
 $iosDir = Join-Path $OutRoot "ios"
+$webDir = Join-Path $OutRoot "web"
 New-Item -ItemType Directory -Force -Path $androidDir | Out-Null
 New-Item -ItemType Directory -Force -Path $iosDir | Out-Null
+New-Item -ItemType Directory -Force -Path $webDir | Out-Null
 
 function To-CamelCase($kebab) {
   $parts = $kebab -split '-'
@@ -450,4 +452,94 @@ public extension View {
 "@
 Set-Content -Path (Join-Path $iosDir "AfTheme.swift") -Value $afThemeSwift -Encoding UTF8
 
-Write-Host "[OK] Generated Android (5 Kotlin files) and iOS (5 Swift files) in $OutRoot"
+# ---------------- WEB: af-tokens.css ----------------
+$cssLightColors = foreach ($k in $colorKeys) {
+  $hex = if ($tokens.theme.light.color.$k) { Resolve-Hex $tokens.theme.light $k } else { Resolve-Hex $tokens.theme.light "error" }
+  "  --af-$($k): $hex;"
+}
+$cssDarkColors = foreach ($k in $colorKeys) {
+  $hex = if ($tokens.theme.dark.color.$k) { Resolve-Hex $tokens.theme.dark $k } else { Resolve-Hex $tokens.theme.dark "error" }
+  "  --af-$($k): $hex;"
+}
+$cssSpace = foreach ($p in $tokens.spacing.PSObject.Properties) { if ($p.Name -ne '$type') { "  --af-$($p.Name): $($p.Value.'$value');" } }
+$cssCorner = foreach ($p in $tokens.corner.PSObject.Properties) { if ($p.Name -ne '$type') { "  --af-$($p.Name): $($p.Value.'$value');" } }
+$cssLayout = foreach ($p in $tokens.layout.PSObject.Properties) { if ($p.Name -ne '$type') { "  --af-$($p.Name): $($p.Value.'$value');" } }
+$cssStroke = foreach ($p in $tokens.stroke.PSObject.Properties) { if ($p.Name -ne '$type') { "  --af-$($p.Name): $($p.Value.'$value');" } }
+$cssDur = foreach ($p in $tokens.motion.duration.PSObject.Properties) { if ($p.Name -ne '$type') { "  --af-motion-$($p.Name): $($p.Value.'$value');" } }
+$cssEase = foreach ($p in $tokens.motion.easing.PSObject.Properties) { if ($p.Name -ne '$type') { "  --af-motion-$($p.Name): cubic-bezier($($p.Value.'$value' -join ', '));" } }
+$cssShadows = foreach ($p in $tokens.elevation.PSObject.Properties) {
+  if ($p.Name -ne '$type') {
+    $s = $p.Value.'$value'
+    "  --af-shadow-$($p.Name): $($s.offsetX) $($s.offsetY) $($s.blur) $($s.spread) $($s.color);"
+  }
+}
+
+$afTokensCss = @"
+/* GENERATED FILE — DO NOT EDIT MANUALLY. Source: 04-tokens/tokens.json */
+:root {
+  --af-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --af-font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Spacing */
+$($cssSpace -join "`n")
+
+  /* Corner Radius */
+$($cssCorner -join "`n")
+
+  /* Layout & Breakpoints */
+$($cssLayout -join "`n")
+
+  /* Stroke Width */
+$($cssStroke -join "`n")
+
+  /* Motion */
+$($cssDur -join "`n")
+$($cssEase -join "`n")
+
+  /* Elevation */
+$($cssShadows -join "`n")
+
+  /* Light Mode Semantic Colors */
+$($cssLightColors -join "`n")
+}
+
+[data-theme="dark"] {
+  /* Dark Mode Semantic Colors */
+$($cssDarkColors -join "`n")
+}
+"@
+Set-Content -Path (Join-Path $webDir "af-tokens.css") -Value $afTokensCss -Encoding UTF8
+
+# ---------------- WEB: af-tokens.ts ----------------
+$tsLight = foreach ($k in $colorKeys) {
+  $hex = if ($tokens.theme.light.color.$k) { Resolve-Hex $tokens.theme.light $k } else { Resolve-Hex $tokens.theme.light "error" }
+  "  $(To-CamelCase $k): '$hex',"
+}
+$tsDark = foreach ($k in $colorKeys) {
+  $hex = if ($tokens.theme.dark.color.$k) { Resolve-Hex $tokens.theme.dark $k } else { Resolve-Hex $tokens.theme.dark "error" }
+  "  $(To-CamelCase $k): '$hex',"
+}
+$tsSpace = foreach ($p in $tokens.spacing.PSObject.Properties) { if ($p.Name -ne '$type') { "  $(To-CamelCase $p.Name): '$($p.Value.'$value')'," } }
+$tsLayout = foreach ($p in $tokens.layout.PSObject.Properties) { if ($p.Name -ne '$type') { "  $(To-CamelCase $p.Name): '$($p.Value.'$value')'," } }
+
+$afTokensTs = @"
+// GENERATED FILE — DO NOT EDIT MANUALLY. Source: 04-tokens/tokens.json
+export const afLightColors = {
+$($tsLight -join "`n")
+} as const;
+
+export const afDarkColors = {
+$($tsDark -join "`n")
+} as const;
+
+export const afSpacing = {
+$($tsSpace -join "`n")
+} as const;
+
+export const afLayout = {
+$($tsLayout -join "`n")
+} as const;
+"@
+Set-Content -Path (Join-Path $webDir "af-tokens.ts") -Value $afTokensTs -Encoding UTF8
+
+Write-Host "[OK] Generated Android (5 Kotlin), iOS (5 Swift), and Web (2 CSS/TS) files in $OutRoot"

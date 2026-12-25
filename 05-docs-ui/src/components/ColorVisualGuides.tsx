@@ -174,7 +174,7 @@ export function PaletteZoneDiagram({ mode }: { mode: ThemeMode }) {
           <div key={z.id} className="af-zone-item">
             <span className="af-zone-dot" style={{ background: z.swatchHex }} />
             <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                 <strong className="af-card-title" style={{ margin: 0, fontSize: '14px' }}>{z.label}</strong>
                 <AfInfoTip label={`Details for ${z.label}`} content={z.info} />
               </div>
@@ -253,7 +253,7 @@ export function ColorStatesShowcase({ mode }: { mode: ThemeMode }) {
       alignItems: 'center',
       justifyContent: 'center',
       minWidth: '108px',
-      padding: '10px 18px',
+      padding: '12px 16px',
       borderRadius: '9999px',
       fontSize: '13px',
       fontWeight: 600,
@@ -341,10 +341,10 @@ export function ColorStatesShowcase({ mode }: { mode: ThemeMode }) {
   ];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', margin: '16px 0 24px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', margin: '16px 0 24px' }}>
       {/* Part 1: Interactive States */}
       <div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
           <h3 className="af-h3" style={{ margin: 0 }}>Interactive States</h3>
           <div className="af-segmented" role="group" aria-label="Preview button style">
             {([

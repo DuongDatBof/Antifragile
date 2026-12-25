@@ -91,8 +91,8 @@ async function runAfPreReleaseAudit() {
     }
 
     if ("layoutMode" in node && node.layoutMode && node.layoutMode !== "NONE") {
-      for (const prop of ["paddingLeft", "paddingRight", "paddingTop", "paddingBottom", "itemSpacing"]) {
-        if (node[prop] > 0) {
+      for (const prop of ["paddingLeft", "paddingRight", "paddingTop", "paddingBottom", "itemSpacing", "counterAxisSpacing"]) {
+        if (typeof node[prop] === "number" && node[prop] > 0) {
           spacingTotal++;
           if (checkBinding(bv[prop], node.name, prop)) spacingBound++;
         }

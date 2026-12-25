@@ -119,10 +119,10 @@ function FormulaBlock({ slot, status }: { slot: string; status: BlockStatus }) {
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        gap: '6px',
+        gap: '8px',
         minWidth: '116px',
         height: '68px',
-        padding: '10px 14px',
+        padding: '12px 16px',
         borderRadius: 'var(--af-corner-medium, 12px)',
         border: 'none',
         background: s.bg,
@@ -137,7 +137,7 @@ function FormulaBlock({ slot, status }: { slot: string; status: BlockStatus }) {
           fontSize: '11px',
           fontWeight: 600,
           lineHeight: 1,
-          padding: '3px 8px',
+          padding: '4px 8px',
           borderRadius: '9999px',
           background: s.tagBg,
           color: s.tagFg,
@@ -222,7 +222,7 @@ export function TokenFormulaDiagram() {
           <h3 className="af-h3">Tier 1 · Global Primitive Formula</h3>
           <span className="af-text-meta">Raw palette pool · never bound directly to UI</span>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
           <FormulaBlock slot="FAMILY" status="required" />
           <Connector symbol="-" />
           <FormulaBlock slot="TONE" status="required" />
@@ -236,7 +236,7 @@ export function TokenFormulaDiagram() {
           <h3 className="af-h3">Tier 2 · Semantic Color Formula (MD3 Style)</h3>
           <span className="af-text-meta">Consumed by Figma components, Android Compose &amp; iOS SwiftUI</span>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
           <FormulaBlock slot="FOREGROUND" status="optional" />
           <Connector symbol="+" />
           <FormulaBlock slot="ROLE" status="required" />
@@ -256,7 +256,7 @@ export function TokenFormulaDiagram() {
           <h3 className="af-h3">Tier 2 · Isolated Brand Formula</h3>
           <span className="af-text-meta">Swappable per project · ~5% screen budget</span>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
           <FormulaBlock slot="NAMESPACE" status="brand" />
           <Connector symbol="-" />
           <FormulaBlock slot="VARIANT" status="brand" />

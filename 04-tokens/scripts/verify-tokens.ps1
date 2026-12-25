@@ -77,7 +77,7 @@ foreach ($mode in @("light", "dark")) {
     }
   }
 }
-foreach ($plat in @("android", "ios")) {
+foreach ($plat in @("android", "ios", "web")) {
   foreach ($prop in $tokens.theme.$plat.typography.PSObject.Properties) {
     if ($prop.Name -eq '$type') { continue }
     $tv = $prop.Value.'$value'
@@ -94,9 +94,34 @@ foreach ($plat in @("android", "ios")) {
         $dangling++
       }
     }
+    # Minimum font-size floor (>= 11px) and body-* line-height >= 1.45x
+    if ($tv.fontSize -match '^\{global\.typography\.font-size\.([^}]+)\}$') {
+      $fsVal = [double](($tokens.global.typography.'font-size'.($Matches[1]).'$value') -replace 'px$','')
+      if ($fsVal -lt 11) {
+        Write-Host "[FAIL] Typography floor (<11px): theme.$plat.typography.$($prop.Name) = ${fsVal}px"
+        $dangling++
+      }
+      if ($prop.Name -like 'body-*' -and $tv.lineHeight -match '^\{global\.typography\.line-height\.([^}]+)\}$') {
+        $lhVal = [double](($tokens.global.typography.'line-height'.($Matches[1]).'$value') -replace 'px$','')
+        $ratio = $lhVal / $fsVal
+        if ($ratio -lt 1.45) {
+          Write-Host ("[FAIL] Body line-height (<1.45x): theme.$plat.typography.$($prop.Name) = {0}/{1} ({2:N2}x)" -f $lhVal, $fsVal, $ratio)
+          $dangling++
+        }
+      }
+    }
   }
 }
-Write-Host "[OK] 2-tier Color + Typography alias integrity check complete (dangling/raw count: $dangling)"
+# 1a. Spacing 4px micro-grid check (exception: space-2 optical nudge)
+foreach ($sp in $tokens.spacing.PSObject.Properties) {
+  if ($sp.Name -eq '$type') { continue }
+  $px = [int](($sp.Value.'$value') -replace 'px$','')
+  if ($px -ne 2 -and ($px % 4) -ne 0) {
+    Write-Host "[FAIL] Spacing off 4px grid: spacing.$($sp.Name) = ${px}px"
+    $dangling++
+  }
+}
+Write-Host "[OK] 2-tier Color + Typography (Android/iOS/Web) + 4px Spacing grid checks complete (errors: $dangling)"
 
 # 1b. Light vs Dark 100% key parity check
 $lightKeys = @($tokens.theme.light.color.PSObject.Properties | Where-Object { $_.Name -ne '$type' } | ForEach-Object { $_.Name })

@@ -7,7 +7,7 @@ const PRINCIPLES = [
     num: '01',
     title: 'Shared Semantics, Native Craft',
     summary:
-      'Keep task flow and role names identical across apps while respecting native Android and iOS navigation, alerts, and sheets.',
+      'Keep task flow and role names identical across apps and websites while respecting native Android, iOS, and web navigation, alerts, and sheets.',
   },
   {
     num: '02',
@@ -160,7 +160,7 @@ export function DesignLanguageGuidePage() {
       <p className="af-eyebrow">GET STARTED · DESIGN LANGUAGE</p>
       <h1 className="af-h1">Design Language</h1>
       <p className="af-lead">
-        Shared principles, writing standards, terminology, and brand boundaries for consistent Android and iOS product work.
+        Defines system scope, principles, tone, copy standards, and shared glossary for Android, iOS, and the web.
       </p>
 
       <h2 id="vision-non-goals" className="af-h2">Vision &amp; Non-Goals</h2>
@@ -170,8 +170,8 @@ export function DesignLanguageGuidePage() {
       </p>
       <h3 className="af-h3">Explicit Non-Goals</h3>
       <ul>
-        <li><strong>No forced pixel identity:</strong> Android and iOS keep native type scaling, ergonomics, and navigation.</li>
-        <li><strong>No decorative gimmicks:</strong> Avoid effects that reduce legibility, contrast, or frame stability.</li>
+        <li><strong>No forced pixel identity:</strong> Android, iOS, and the web keep native type scaling, ergonomics, and navigation.</li>
+        <li><strong>No bespoke art-directed creative sites:</strong> Experimental layouts, heavy brand expression, or complex creative motion sit outside core scope (see Trade-offs in Introduction).</li>
         <li><strong>No brand-status coupling:</strong> Functional roles stay independent from <span className="af-code">brand/*</span>.</li>
       </ul>
 
@@ -245,8 +245,8 @@ export function DesignLanguageGuidePage() {
           {MICROCOPY_RULES.map((m) => (
             <tr key={m.component}>
               <td><strong>{m.component}</strong></td>
-              <td style={{ color: 'var(--af-success)' }}>{m.good}</td>
-              <td style={{ color: 'var(--af-error)' }}>{m.bad}</td>
+              <td className="af-cell-do">{m.good}</td>
+              <td className="af-cell-dont">{m.bad}</td>
               <td>{m.rule}</td>
             </tr>
           ))}

@@ -1,9 +1,7 @@
 import { AfCard } from '../components/AfCard';
 import { ColorTokenBuilder } from '../components/ColorTokenBuilder';
 import { ColorStatesShowcase, PaletteZoneDiagram } from '../components/ColorVisualGuides';
-import { resolveColorHex, ThemeMode } from '../tokens/tokenEngine';
-
-const DECORATIVE_HUES = ['purple', 'teal', 'magenta', 'orange', 'indigo', 'lime'] as const;
+import { ThemeMode } from '../tokens/tokenEngine';
 
 export function FoundationsPage({ mode }: { mode: ThemeMode }) {
   return (
@@ -22,19 +20,19 @@ export function FoundationsPage({ mode }: { mode: ThemeMode }) {
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', margin: '16px 0 24px' }}>
         <AfCard noMargin>
-          <div className="af-code" style={{ display: 'inline-block', marginBottom: '10px', fontWeight: 700, padding: '4px 10px' }}>
+          <div className="af-code" style={{ display: 'inline-block', marginBottom: '12px', fontWeight: 700, padding: '4px 8px' }}>
             ΔTone ≥ 40 → ≥ 3.17:1
           </div>
           <p>Borders, icons, focus rings, and large text.</p>
         </AfCard>
         <AfCard noMargin>
-          <div className="af-code" style={{ display: 'inline-block', marginBottom: '10px', fontWeight: 700, padding: '4px 10px' }}>
+          <div className="af-code" style={{ display: 'inline-block', marginBottom: '12px', fontWeight: 700, padding: '4px 8px' }}>
             ΔTone ≥ 51 → ≥ 4.50:1
           </div>
           <p>Standard WCAG 2.2 AA body text.</p>
         </AfCard>
         <AfCard noMargin>
-          <div className="af-code" style={{ display: 'inline-block', marginBottom: '10px', fontWeight: 700, padding: '4px 10px' }}>
+          <div className="af-code" style={{ display: 'inline-block', marginBottom: '12px', fontWeight: 700, padding: '4px 8px' }}>
             ΔTone ≥ 63 → ≥ 7.00:1
           </div>
           <p>WCAG AAA and high-glare outdoor text.</p>
@@ -48,33 +46,6 @@ export function FoundationsPage({ mode }: { mode: ThemeMode }) {
         <strong>i</strong> icon for details.
       </p>
       <PaletteZoneDiagram mode={mode} />
-
-      {/* Decorative live preview strip */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '10px 0 20px' }}>
-        {DECORATIVE_HUES.map((hue) => {
-          const bg = resolveColorHex(mode, `decorative-${hue}-container`);
-          const fg = resolveColorHex(mode, `on-decorative-${hue}-container`);
-          return (
-            <div
-              key={hue}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '5px 12px',
-                borderRadius: '9999px',
-                background: bg,
-                color: fg,
-                fontSize: '12px',
-                fontWeight: 600,
-              }}
-            >
-              <span>{hue}</span>
-              <span style={{ opacity: 0.85, fontFamily: 'var(--af-font-mono)', fontSize: '11px' }}>{bg}</span>
-            </div>
-          );
-        })}
-      </div>
 
       {/* SECTION 3: STATES & STYLES */}
       <h2 id="states-materials" className="af-h2">States</h2>

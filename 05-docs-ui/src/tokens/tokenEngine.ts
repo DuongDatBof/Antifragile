@@ -88,7 +88,7 @@ function resolveTypographyPrimitive<T>(ref: string): T {
   return ref as unknown as T;
 }
 
-export function getTypographyTokens(plat: 'android' | 'ios'): ResolvedTypography[] {
+export function getTypographyTokens(plat: 'android' | 'ios' | 'web'): ResolvedTypography[] {
   const typoMap = tokensJson.theme[plat].typography as Record<
     string,
     | {

@@ -43,7 +43,7 @@ export function ComponentPreview({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '8px',
-          padding: '8px 14px',
+          padding: '8px 16px',
           background: 'var(--af-surface-container)',
           borderBottom: '1px solid var(--af-outline-variant)',
         }}
@@ -94,7 +94,7 @@ export function ComponentPreview({
           {controls && (
             <div
               style={{
-                padding: '10px 14px',
+                padding: '12px 16px',
                 borderBottom: '1px solid var(--af-outline-variant)',
                 background: 'var(--af-surface-container-low)',
                 display: 'flex',

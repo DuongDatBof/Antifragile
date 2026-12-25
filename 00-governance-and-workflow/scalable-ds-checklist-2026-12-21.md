@@ -1,6 +1,6 @@
 # Antifragile Design System Checklist
 
-> **Structural Backbone:** Adapted from [ardakaracizmeli/design-system-checklist](https://github.com/ardakaracizmeli/design-system-checklist) ([designsystemchecklist.com](https://designsystemchecklist.com/)), extended with project-specific criteria for **Design Tokens (W3C DTCG 2025.10)**, **Cross-Platform Native Parity (Android Kotlin/Compose + iOS SwiftUI)**, **Accessibility (WCAG 2.2 AA + KWCAG 2.2)**, **Variant Hygiene**, **Antifragility (Stress-Testing & Mistake Logs)**, and **Figma Library Governance**.
+> **Structural Backbone:** Adapted from [ardakaracizmeli/design-system-checklist](https://github.com/ardakaracizmeli/design-system-checklist) ([designsystemchecklist.com](https://designsystemchecklist.com/)), extended with project-specific criteria for **Design Tokens (W3C DTCG 2025.10)**, **Cross-Platform Parity (Android Kotlin/Compose + iOS SwiftUI + Responsive Web)**, **Accessibility (WCAG 2.2 AA + KWCAG 2.2)**, **Variant Hygiene**, **Antifragility (Stress-Testing & Mistake Logs)**, and **Figma Library Governance**.
 >
 > **Internal Source References:**
 > - Platform standards & parity mapping: [m3-vs-hig-mapping.md](../01-platform-standards/m3-vs-hig-mapping.md)
